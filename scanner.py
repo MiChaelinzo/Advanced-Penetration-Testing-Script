@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
 """
-Advanced Web Vulnerability Scanner v2.0
-A comprehensive, high-tech penetration testing toolkit for authorized security assessments.
+NETWATCH ADVANCED BREACH SCANNER v2.0 // Cyberpunk 2077 Edition
+A comprehensive, high-tech netrunner toolkit for authorized security assessments.
+
+Welcome to Night City's finest security suite, choom.
 
 Features:
-- Async/concurrent scanning for faster performance
-- Web crawling and URL discovery
+- Async/concurrent scanning — multi-threaded ICE breakers
+- Web crawling and URL discovery — net spider daemons
 - Technology fingerprinting (CMS, frameworks, servers)
-- Subdomain enumeration
-- Port scanning
+- Subdomain enumeration — deep-net recon
+- Port scanning — node mapping
 - Multiple vulnerability tests (SQLi, XSS, CSRF, SSRF, SSTI, XXE, etc.)
 - API security testing (REST, GraphQL)
-- JWT security analysis
+- JWT security analysis — biochip token verification
 - WebSocket security testing
 - Command injection detection
 - Deserialization vulnerability testing
 - Rate limiting bypass testing
-- Comprehensive reporting (JSON, HTML)
+- Comprehensive reporting (JSON, HTML) — data shard exports
 """
 
 import requests
@@ -42,18 +44,25 @@ from random_user_agent.user_agent import UserAgent
 from random_user_agent.params import SoftwareName, OperatingSystem
 
 # --- Configuration ---
-VERSION = "2.0.0"
+VERSION = "2.0.77"
 BANNER = f"""
-╔══════════════════════════════════════════════════════════════════╗
-║           Advanced Web Vulnerability Scanner v{VERSION}              ║
-║          Comprehensive Security Assessment Toolkit               ║
-╠══════════════════════════════════════════════════════════════════╣
-║  ⚠️  ETHICAL USE WARNING                                          ║
-║  This tool is for authorized security testing ONLY.              ║
-║  Unauthorized use against systems you don't own or have          ║
-║  explicit permission to test is ILLEGAL and UNETHICAL.           ║
-║  The user assumes ALL responsibility for actions performed.      ║
-╚══════════════════════════════════════════════════════════════════╝
+\033[96m
+    ██████╗██╗   ██╗██████╗ ███████╗██████╗ ██████╗ ██╗   ██╗███╗   ██╗██╗  ██╗
+   ██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗██╔══██╗██║   ██║████╗  ██║██║ ██╔╝
+   ██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝██████╔╝██║   ██║██╔██╗ ██║█████╔╝
+   ██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗██╔═══╝ ██║   ██║██║╚██╗██║██╔═██╗
+   ╚██████╗   ██║   ██████╔╝███████╗██║  ██║██║     ╚██████╔╝██║ ╚████║██║  ██╗
+    ╚═════╝   ╚═╝   ╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝\033[0m
+\033[95m╔══════════════════════════════════════════════════════════════════════════════╗
+║\033[1m\033[93m  ⚡ NETWATCH ADVANCED BREACH SCANNER v{VERSION}                              \033[0m\033[95m║
+║\033[96m  >> Night City's Premier Netrunner Toolkit                                 \033[95m║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  \033[91m☠  RELIC PROTOCOL WARNING\033[95m                                                  ║
+║  \033[93mThis tool is for AUTHORIZED netrunning ONLY.\033[95m                              ║
+║  \033[93mUnauthorized access to systems you don't own is a capital offense\033[95m         ║
+║  \033[93min Night City. The netrunner assumes ALL risk.\033[95m                            ║
+║  \033[2m\033[96m"In 2077, what makes someone a criminal? Getting caught."\033[0m\033[95m               ║
+╚══════════════════════════════════════════════════════════════════════════════╝\033[0m
 """
 
 # Set up logging with colors
@@ -2349,14 +2358,14 @@ class WebVulnerabilityScanner:
 
 
     def run_scan(self):
-        """Run the comprehensive vulnerability scan."""
-        logger.info(f"🚀 Starting comprehensive scan on {self.base_url}")
-        logger.info("=" * 60)
+        """Run the comprehensive breach scan — full netrunner protocol."""
+        logger.info(f"⚡ Jacking into target node: {self.base_url}")
+        logger.info("═" * 60)
         
         try:
             # Phase 1: Reconnaissance
-            logger.info("\n📡 PHASE 1: Reconnaissance")
-            logger.info("-" * 40)
+            logger.info("\n\033[95m⟫⟫ PHASE 1: RECON // Scanning the Net\033[0m")
+            logger.info("─" * 40)
             
             self.fingerprint_technologies()
             
@@ -2375,8 +2384,8 @@ class WebVulnerabilityScanner:
                 self.enumerate_subdomains()
             
             # Phase 2: Vulnerability Testing
-            logger.info("\n🔍 PHASE 2: Vulnerability Testing")
-            logger.info("-" * 40)
+            logger.info("\n\033[95m⟫⟫ PHASE 2: BREACH PROTOCOL // Deploying Quickhacks\033[0m")
+            logger.info("─" * 40)
             
             # Communication Security
             self.test_insecure_communication()
@@ -2413,29 +2422,29 @@ class WebVulnerabilityScanner:
             self.test_information_disclosure()
             
         except KeyboardInterrupt:
-            logger.warning("\n⚠️ Scan interrupted by user")
+            logger.warning("\n⚠ Connection severed by netrunner. Jacking out...")
         except Exception as e:
-            logger.error(f"Scan error: {e}")
+            logger.error(f"☠  SYSTEM MALFUNCTION: {e}")
         
         # Calculate scan duration
         duration = datetime.now() - self.start_time
         
-        logger.info("\n" + "=" * 60)
-        logger.info(f"✅ Scan completed in {duration}")
-        logger.info(f"📊 Statistics:")
-        logger.info(f"   - Requests sent: {self.stats['requests_sent']}")
-        logger.info(f"   - URLs crawled: {self.stats['urls_crawled']}")
-        logger.info(f"   - Forms discovered: {self.stats['forms_discovered']}")
-        logger.info(f"   - Vulnerabilities found: {self.stats['vulnerabilities_found']}")
+        logger.info("\n" + "═" * 60)
+        logger.info(f"⚡ Breach complete in {duration}")
+        logger.info(f"◈  Netrunner Stats:")
+        logger.info(f"   ⟫ Requests deployed: {self.stats['requests_sent']}")
+        logger.info(f"   ⟫ Nodes crawled: {self.stats['urls_crawled']}")
+        logger.info(f"   ⟫ Access points mapped: {self.stats['forms_discovered']}")
+        logger.info(f"   ⟫ ICE breaches found: {self.stats['vulnerabilities_found']}")
 
     def report_findings(self, output_file: Optional[str] = None, format: str = "console"):
-        """Generate and output the scan report."""
-        print("\n" + "=" * 60)
-        print("📋 SCAN RESULTS")
-        print("=" * 60)
+        """Generate and output the breach report — data shard export."""
+        print("\n" + "═" * 60)
+        print("\033[95m\033[1m⚡ BREACH REPORT // SCAN RESULTS\033[0m")
+        print("═" * 60)
         
         if not self.findings:
-            print("\n✅ No vulnerabilities found!")
+            print("\n\033[92m✓ ICE held — no vulnerabilities detected, V.\033[0m")
             return
 
         # Sort findings by severity
@@ -2453,13 +2462,13 @@ class WebVulnerabilityScanner:
         for finding in self.findings:
             severity_counts[finding.severity.value] += 1
         
-        print(f"\n📊 Summary:")
-        print(f"   CRITICAL: {severity_counts.get('CRITICAL', 0)}")
-        print(f"   HIGH: {severity_counts.get('HIGH', 0)}")
-        print(f"   MEDIUM: {severity_counts.get('MEDIUM', 0)}")
-        print(f"   LOW: {severity_counts.get('LOW', 0)}")
-        print(f"   INFO: {severity_counts.get('INFO', 0)}")
-        print(f"   TOTAL: {len(self.findings)}")
+        print(f"\n\033[93m◈  Breach Summary:\033[0m")
+        print(f"   \033[35m☠  CRITICAL: {severity_counts.get('CRITICAL', 0)}\033[0m")
+        print(f"   \033[91m⚠  HIGH: {severity_counts.get('HIGH', 0)}\033[0m")
+        print(f"   \033[93m◈  MEDIUM: {severity_counts.get('MEDIUM', 0)}\033[0m")
+        print(f"   \033[96m◇  LOW: {severity_counts.get('LOW', 0)}\033[0m")
+        print(f"   \033[92m⊡  INFO: {severity_counts.get('INFO', 0)}\033[0m")
+        print(f"   \033[1m⟫  TOTAL: {len(self.findings)}\033[0m")
         
         if output_file:
             if format == "json":
@@ -2475,8 +2484,8 @@ class WebVulnerabilityScanner:
         print("\n" + "=" * 60)
 
     def _print_console_report(self, findings: List[Finding]):
-        """Print findings to console."""
-        print("\n📝 Detailed Findings:\n")
+        """Print findings to console — Night City style."""
+        print("\n\033[95m\033[1m⟫⟫ Detailed Breach Log:\033[0m\n")
         
         for i, finding in enumerate(findings, 1):
             severity_colors = {
@@ -2518,7 +2527,7 @@ class WebVulnerabilityScanner:
             with open(output_file, 'w', encoding='utf-8') as f:
                 json.dump(report, f, indent=2)
             
-            print(f"\n💾 Report saved to: {output_file}")
+            print(f"\n\033[96m⚡ Data shard saved to: {output_file}\033[0m")
         except Exception as e:
             logger.error(f"Failed to save JSON report: {e}")
 
@@ -2530,47 +2539,56 @@ class WebVulnerabilityScanner:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Security Scan Report - {self.base_url}</title>
+    <title>⚡ BREACH REPORT // {self.base_url}</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
         * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-        body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; background: #1a1a2e; color: #eee; padding: 20px; }}
+        body {{ font-family: 'Share Tech Mono', 'Courier New', monospace; background: #0a0a0f; color: #e0e0e0; padding: 20px; }}
         .container {{ max-width: 1200px; margin: 0 auto; }}
-        header {{ background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 10px; margin-bottom: 30px; }}
-        h1 {{ font-size: 2em; margin-bottom: 10px; }}
+        header {{ background: linear-gradient(135deg, #ff003c 0%, #ff00ff 50%, #00f0ff 100%); padding: 30px; border-radius: 2px; margin-bottom: 30px; border: 1px solid #ff00ff; box-shadow: 0 0 30px rgba(255, 0, 255, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.5); position: relative; overflow: hidden; }}
+        header::before {{ content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.1) 2px, rgba(0,0,0,0.1) 4px); pointer-events: none; }}
+        h1 {{ font-family: 'Orbitron', sans-serif; font-size: 2em; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 0 10px rgba(255,255,255,0.5); }}
         .meta {{ opacity: 0.9; font-size: 0.9em; }}
         .summary {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 30px; }}
-        .summary-card {{ background: #16213e; padding: 20px; border-radius: 10px; text-align: center; }}
-        .summary-card.critical {{ border-left: 4px solid #ff006e; }}
-        .summary-card.high {{ border-left: 4px solid #ff4444; }}
-        .summary-card.medium {{ border-left: 4px solid #ffbb33; }}
-        .summary-card.low {{ border-left: 4px solid #00C851; }}
-        .summary-card.info {{ border-left: 4px solid #33b5e5; }}
-        .summary-card .count {{ font-size: 2.5em; font-weight: bold; }}
-        .finding {{ background: #16213e; margin-bottom: 15px; border-radius: 10px; overflow: hidden; }}
-        .finding-header {{ padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }}
-        .finding-header:hover {{ background: #1f2b4a; }}
-        .severity {{ padding: 5px 15px; border-radius: 20px; font-size: 0.8em; font-weight: bold; }}
-        .severity.critical {{ background: #ff006e; }}
-        .severity.high {{ background: #ff4444; }}
-        .severity.medium {{ background: #ffbb33; color: #000; }}
-        .severity.low {{ background: #00C851; }}
-        .severity.info {{ background: #33b5e5; }}
+        .summary-card {{ background: #0f0f1a; padding: 20px; border-radius: 2px; text-align: center; border: 1px solid #1a1a2e; transition: all 0.3s; }}
+        .summary-card:hover {{ box-shadow: 0 0 15px rgba(0, 240, 255, 0.2); }}
+        .summary-card.critical {{ border-left: 4px solid #ff003c; box-shadow: 0 0 10px rgba(255, 0, 60, 0.2); }}
+        .summary-card.high {{ border-left: 4px solid #ff6600; }}
+        .summary-card.medium {{ border-left: 4px solid #fcee09; }}
+        .summary-card.low {{ border-left: 4px solid #00f0ff; }}
+        .summary-card.info {{ border-left: 4px solid #00ff9f; }}
+        .summary-card .count {{ font-family: 'Orbitron', sans-serif; font-size: 2.5em; font-weight: bold; }}
+        .summary-card.critical .count {{ color: #ff003c; text-shadow: 0 0 10px rgba(255, 0, 60, 0.5); }}
+        .summary-card.high .count {{ color: #ff6600; }}
+        .summary-card.medium .count {{ color: #fcee09; }}
+        .summary-card.low .count {{ color: #00f0ff; }}
+        .summary-card.info .count {{ color: #00ff9f; }}
+        .finding {{ background: #0f0f1a; margin-bottom: 15px; border-radius: 2px; overflow: hidden; border: 1px solid #1a1a2e; transition: all 0.3s; }}
+        .finding:hover {{ border-color: #ff00ff; box-shadow: 0 0 10px rgba(255, 0, 255, 0.15); }}
+        .finding-header {{ padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: 'Share Tech Mono', monospace; }}
+        .finding-header:hover {{ background: #12121f; }}
+        .severity {{ padding: 5px 15px; border-radius: 2px; font-size: 0.8em; font-weight: bold; font-family: 'Orbitron', sans-serif; letter-spacing: 1px; text-transform: uppercase; }}
+        .severity.critical {{ background: #ff003c; box-shadow: 0 0 10px rgba(255, 0, 60, 0.3); }}
+        .severity.high {{ background: #ff6600; }}
+        .severity.medium {{ background: #fcee09; color: #000; }}
+        .severity.low {{ background: #00f0ff; color: #000; }}
+        .severity.info {{ background: #00ff9f; color: #000; }}
         .finding-body {{ padding: 0 20px 20px; display: none; }}
         .finding.open .finding-body {{ display: block; }}
-        .finding-body p {{ margin: 10px 0; padding: 10px; background: #0f0f23; border-radius: 5px; }}
-        .finding-body strong {{ color: #667eea; }}
+        .finding-body p {{ margin: 10px 0; padding: 10px; background: #080810; border-radius: 2px; border-left: 2px solid #ff00ff; }}
+        .finding-body strong {{ color: #00f0ff; }}
         .tech-list {{ display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }}
-        .tech-tag {{ background: #667eea; padding: 5px 15px; border-radius: 20px; font-size: 0.9em; }}
+        .tech-tag {{ background: #ff00ff; color: #000; padding: 5px 15px; border-radius: 2px; font-size: 0.9em; font-weight: bold; }}
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🔒 Security Scan Report</h1>
-            <p class="meta">Target: {self.base_url}</p>
-            <p class="meta">Scan Time: {self.start_time.strftime('%Y-%m-%d %H:%M:%S')}</p>
+            <h1>⚡ Breach Report // Night City</h1>
+            <p class="meta">Target Node: {self.base_url}</p>
+            <p class="meta">Operation Time: {self.start_time.strftime('%Y-%m-%d %H:%M:%S')}</p>
             <p class="meta">Duration: {datetime.now() - self.start_time}</p>
-            <p class="meta">Scanner Version: {VERSION}</p>
+            <p class="meta">Scanner: NetWatch v{VERSION}</p>
         </header>
         
         <section class="summary">
@@ -2618,30 +2636,30 @@ class WebVulnerabilityScanner:
             with open(output_file, 'w', encoding='utf-8') as f:
                 f.write(html_content)
             
-            print(f"\n💾 HTML Report saved to: {output_file}")
+            print(f"\n\033[96m⚡ HTML data shard saved to: {output_file}\033[0m")
         except Exception as e:
             logger.error(f"Failed to save HTML report: {e}")
 
 # --- Main Execution ---
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Advanced Web Vulnerability Scanner v" + VERSION,
+        description="⚡ NetWatch Advanced Breach Scanner v" + VERSION + " // Night City Edition",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
-Examples:
-  Basic scan:
+Examples — Jack in, choom:
+  Quick recon run:
     python scanner.py https://example.com
     
-  Full scan with all features:
+  Full netrunner protocol (all modules):
     python scanner.py https://example.com --full-scan
     
-  With custom payloads and HTML report:
+  Custom quickhack payloads with HTML data shard export:
     python scanner.py https://example.com --sqli-payloads sqli.txt -o report.html --format html
     
-  Scan with port scanning and subdomain enumeration:
+  Deep-net recon with port scan and subdomain enumeration:
     python scanner.py https://example.com --scan-ports --enum-subdomains
     
-  Ignore SSL errors:
+  Bypass SSL ICE:
     python scanner.py https://self-signed.local --no-verify-ssl
         """
     )
@@ -2704,8 +2722,8 @@ Examples:
     try:
         scanner.run_scan()
     except KeyboardInterrupt:
-        logger.warning("\n⚠️ Scan interrupted by user.")
+        logger.warning("\n⚠ Connection severed by netrunner. Jacking out...")
     except Exception as e:
-        logger.critical(f"Critical error during scan: {e}", exc_info=True)
+        logger.critical(f"☠  CRITICAL SYSTEM MALFUNCTION: {e}", exc_info=True)
     finally:
         scanner.report_findings(args.output, args.format)

@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """
-Quick Security Scanner - Interactive Mode
-A streamlined, interactive penetration testing script for rapid security assessments.
+NETWATCH QUICKHACK SCANNER // Interactive Mode
+A streamlined, interactive penetration testing script — Cyberpunk 2077 edition.
 
-This is a simplified, interactive version of the main scanner.py tool.
-For comprehensive scans, use scanner.py with command-line arguments.
+Jack in, choom. This is the fast-deploy version of the full Netrunner toolkit.
+For deep-net operations, use scanner.py with command-line arguments.
 
 Features:
-- Interactive prompts for easy use
-- Quick vulnerability checks
-- Color-coded output
-- Basic security testing
+- Interactive prompts for easy jacking in
+- Quick ICE vulnerability checks
+- Neon color-coded output
+- Basic security breach testing
 
 Usage:
     python penetration_testing3.py
-    
-For advanced scanning, use:
+
+For full Netrunner ops, use:
     python scanner.py https://target.com --full-scan
 """
 
@@ -29,9 +29,9 @@ from random_user_agent.user_agent import UserAgent
 from random_user_agent.params import SoftwareName, OperatingSystem
 
 # --- Configuration ---
-VERSION = "2.0.0"
+VERSION = "2.0.77"
 
-# ANSI color codes
+# ANSI color codes — Night City neon palette
 class Colors:
     RED = '\033[91m'
     GREEN = '\033[92m'
@@ -41,24 +41,33 @@ class Colors:
     CYAN = '\033[96m'
     WHITE = '\033[97m'
     BOLD = '\033[1m'
+    DIM = '\033[2m'
     RESET = '\033[0m'
 
 def print_banner():
-    """Print the application banner."""
+    """Print the Night City application banner."""
     banner = f"""
-{Colors.CYAN}╔══════════════════════════════════════════════════════════════════╗
-║{Colors.BOLD}           Quick Security Scanner v{VERSION}                        {Colors.RESET}{Colors.CYAN}║
-║           Interactive Penetration Testing Tool                   ║
-╠══════════════════════════════════════════════════════════════════╣
-║  {Colors.RED}⚠️  ETHICAL USE WARNING{Colors.CYAN}                                          ║
-║  This tool is for authorized security testing ONLY.              ║
-║  Unauthorized use is ILLEGAL. You assume ALL responsibility.     ║
-╚══════════════════════════════════════════════════════════════════╝{Colors.RESET}
+{Colors.CYAN}
+    ██████╗██╗   ██╗██████╗ ███████╗██████╗ ██████╗ ██╗   ██╗███╗   ██╗██╗  ██╗
+   ██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗██╔══██╗██║   ██║████╗  ██║██║ ██╔╝
+   ██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝██████╔╝██║   ██║██╔██╗ ██║█████╔╝
+   ██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗██╔═══╝ ██║   ██║██║╚██╗██║██╔═██╗
+   ╚██████╗   ██║   ██████╔╝███████╗██║  ██║██║     ╚██████╔╝██║ ╚████║██║  ██╗
+    ╚═════╝   ╚═╝   ╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝{Colors.RESET}
+{Colors.MAGENTA}╔══════════════════════════════════════════════════════════════════════════════╗
+║{Colors.BOLD}{Colors.YELLOW}  ⚡ NETWATCH QUICKHACK SCANNER v{VERSION}                                    {Colors.RESET}{Colors.MAGENTA}║
+║{Colors.CYAN}  >> Jacking into the Net... Stand by, choom.                               {Colors.MAGENTA}║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  {Colors.RED}☠  RELIC PROTOCOL WARNING{Colors.MAGENTA}                                                  ║
+║  {Colors.YELLOW}This tool is for AUTHORIZED netrunning ONLY.{Colors.MAGENTA}                              ║
+║  {Colors.YELLOW}Unauthorized access will flatline your rep. You assume ALL risk.{Colors.MAGENTA}          ║
+║  {Colors.DIM}{Colors.CYAN}\"In Night City, you can become anyone. Just don't get caught.\"{Colors.RESET}{Colors.MAGENTA}             ║
+╚══════════════════════════════════════════════════════════════════════════════╝{Colors.RESET}
 """
     print(banner)
 
 def print_result(severity: str, message: str):
-    """Print a colored result message."""
+    """Print a neon-coded breach result."""
     colors = {
         "CRITICAL": Colors.MAGENTA,
         "HIGH": Colors.RED,
@@ -67,13 +76,22 @@ def print_result(severity: str, message: str):
         "INFO": Colors.GREEN,
         "OK": Colors.GREEN
     }
+    icons = {
+        "CRITICAL": "☠ ",
+        "HIGH": "⚠ ",
+        "MEDIUM": "◈ ",
+        "LOW": "◇ ",
+        "INFO": "⊡ ",
+        "OK": "✓ "
+    }
     color = colors.get(severity, Colors.WHITE)
-    print(f"  {color}[{severity}]{Colors.RESET} {message}")
+    icon = icons.get(severity, "» ")
+    print(f"  {color}{icon}[{severity}]{Colors.RESET} {message}")
 
 def print_section(title: str):
-    """Print a section header."""
-    print(f"\n{Colors.BLUE}{Colors.BOLD}▶ {title}{Colors.RESET}")
-    print("-" * 50)
+    """Print a cyberdeck module header."""
+    print(f"\n{Colors.MAGENTA}{Colors.BOLD}⟫⟫ {title}{Colors.RESET}")
+    print(f"{Colors.DIM}{'─' * 50}{Colors.RESET}")
 
 def get_user_agent() -> str:
     """Get a random user agent string."""
@@ -100,8 +118,8 @@ def make_request(url: str, method: str = "GET", data: Optional[Dict] = None,
         return None
 
 def test_sql_injection(website: str, headers: Dict) -> List[str]:
-    """Test for SQL injection vulnerabilities."""
-    print_section("Testing SQL Injection")
+    """Test for SQL injection — data fortress breach vectors."""
+    print_section("DAEMON PROBE // SQL Injection")
     findings = []
     
     payloads = [
@@ -136,8 +154,8 @@ def test_sql_injection(website: str, headers: Dict) -> List[str]:
     return findings
 
 def test_xss(website: str, headers: Dict) -> List[str]:
-    """Test for Cross-Site Scripting vulnerabilities."""
-    print_section("Testing XSS")
+    """Test for Cross-Site Scripting — neural interface injection."""
+    print_section("QUICKHACK // Cross-Site Scripting (XSS)")
     findings = []
     
     payloads = [
@@ -167,8 +185,8 @@ def test_xss(website: str, headers: Dict) -> List[str]:
     return findings
 
 def test_security_headers(website: str, headers: Dict) -> List[str]:
-    """Test for missing security headers."""
-    print_section("Testing Security Headers")
+    """Test for missing security headers — ICE wall analysis."""
+    print_section("ICE SCAN // Security Headers")
     findings = []
     
     response = make_request(website, headers=headers)
@@ -211,8 +229,8 @@ def test_security_headers(website: str, headers: Dict) -> List[str]:
     return findings
 
 def test_csrf(website: str, headers: Dict) -> List[str]:
-    """Test for CSRF vulnerabilities."""
-    print_section("Testing CSRF Protection")
+    """Test for CSRF — ghost request forgery."""
+    print_section("GHOST PROTOCOL // CSRF Detection")
     findings = []
     
     response = make_request(website, headers=headers)
@@ -247,8 +265,8 @@ def test_csrf(website: str, headers: Dict) -> List[str]:
     return findings
 
 def test_cookies(website: str, headers: Dict) -> List[str]:
-    """Test cookie security."""
-    print_section("Testing Cookie Security")
+    """Test cookie security — session chip integrity."""
+    print_section("BIOCHIP SCAN // Cookie Security")
     findings = []
     
     response = make_request(website, headers=headers)
@@ -289,8 +307,8 @@ def test_cookies(website: str, headers: Dict) -> List[str]:
     return findings
 
 def test_https(website: str) -> List[str]:
-    """Test for HTTPS and SSL/TLS issues."""
-    print_section("Testing HTTPS/TLS")
+    """Test for HTTPS and SSL/TLS — encrypted link integrity."""
+    print_section("CRYPTO LINK // HTTPS/TLS Verification")
     findings = []
     
     if not website.startswith("https://"):
@@ -311,8 +329,8 @@ def test_https(website: str) -> List[str]:
     return findings
 
 def test_open_redirect(website: str, headers: Dict) -> List[str]:
-    """Test for open redirect vulnerabilities."""
-    print_section("Testing Open Redirect")
+    """Test for open redirect — rogue reroute vectors."""
+    print_section("REROUTE SCAN // Open Redirect")
     findings = []
     
     redirect_params = ['redirect', 'url', 'next', 'goto', 'return', 'dest']
@@ -338,8 +356,8 @@ def test_open_redirect(website: str, headers: Dict) -> List[str]:
     return findings
 
 def test_directory_traversal(website: str, headers: Dict) -> List[str]:
-    """Test for directory traversal vulnerabilities."""
-    print_section("Testing Directory Traversal")
+    """Test for directory traversal — file system breach."""
+    print_section("FILE BREACH // Directory Traversal")
     findings = []
     
     payloads = [
@@ -367,8 +385,8 @@ def test_directory_traversal(website: str, headers: Dict) -> List[str]:
     return findings
 
 def test_sensitive_files(website: str, headers: Dict) -> List[str]:
-    """Test for exposed sensitive files."""
-    print_section("Testing Sensitive File Exposure")
+    """Test for exposed sensitive files — data shard recovery."""
+    print_section("SHARD RECOVERY // Sensitive File Exposure")
     findings = []
     
     sensitive_paths = [
@@ -404,8 +422,8 @@ def test_sensitive_files(website: str, headers: Dict) -> List[str]:
     return findings
 
 def test_cors(website: str, headers: Dict) -> List[str]:
-    """Test CORS configuration."""
-    print_section("Testing CORS")
+    """Test CORS configuration — cross-origin breach analysis."""
+    print_section("NET BREACH // CORS Misconfiguration")
     findings = []
     
     evil_origin = "https://evil.com"
@@ -438,18 +456,19 @@ def test_cors(website: str, headers: Dict) -> List[str]:
     return findings
 
 def run_quick_scan(website: str):
-    """Run a quick security scan on the target website."""
+    """Run a quickhack security scan on the target node."""
     # Normalize URL
     if not website.startswith(('http://', 'https://')):
         website = 'http://' + website
     
-    print(f"\n{Colors.BOLD}Target: {Colors.CYAN}{website}{Colors.RESET}")
-    print("=" * 60)
+    print(f"\n{Colors.BOLD}{Colors.YELLOW}⚡ TARGET LOCKED: {Colors.CYAN}{website}{Colors.RESET}")
+    print(f"{Colors.MAGENTA}{'═' * 60}{Colors.RESET}")
+    print(f"{Colors.DIM}  Deploying quickhack daemons... Stand by, netrunner.{Colors.RESET}")
     
     headers = {'User-Agent': get_user_agent()}
     all_findings = []
     
-    # Run all tests
+    # Run all breach modules
     all_findings.extend(test_https(website))
     all_findings.extend(test_security_headers(website, headers))
     all_findings.extend(test_cookies(website, headers))
@@ -461,26 +480,27 @@ def run_quick_scan(website: str):
     all_findings.extend(test_cors(website, headers))
     all_findings.extend(test_sensitive_files(website, headers))
     
-    # Summary
-    print("\n" + "=" * 60)
-    print(f"{Colors.BOLD}📊 SCAN SUMMARY{Colors.RESET}")
-    print("=" * 60)
+    # Mission Debrief
+    print(f"\n{Colors.MAGENTA}{'═' * 60}{Colors.RESET}")
+    print(f"{Colors.BOLD}{Colors.YELLOW}⚡ MISSION DEBRIEF // BREACH REPORT{Colors.RESET}")
+    print(f"{Colors.MAGENTA}{'═' * 60}{Colors.RESET}")
     
     # Filter out INFO findings for count
     vuln_findings = [f for f in all_findings if 'INFO' not in f]
     
     if vuln_findings:
-        print(f"\n{Colors.RED}Found {len(vuln_findings)} potential vulnerabilities:{Colors.RESET}")
+        print(f"\n{Colors.RED}☠  {len(vuln_findings)} vulnerabilities breached the ICE:{Colors.RESET}")
         for finding in vuln_findings:
-            print(f"  • {finding}")
+            print(f"  {Colors.YELLOW}⟫{Colors.RESET} {finding}")
     else:
-        print(f"\n{Colors.GREEN}No significant vulnerabilities found!{Colors.RESET}")
+        print(f"\n{Colors.GREEN}✓ ICE held. No significant breaches detected, V.{Colors.RESET}")
     
-    print(f"\n{Colors.CYAN}💡 For comprehensive scanning, use:{Colors.RESET}")
-    print(f"   python scanner.py {website} --full-scan\n")
+    print(f"\n{Colors.CYAN}⚡ For a deep-net run, jack in with:{Colors.RESET}")
+    print(f"   {Colors.BOLD}python scanner.py {website} --full-scan{Colors.RESET}\n")
+    print(f"{Colors.DIM}  \"Wake up, samurai. We have a network to burn.\"{Colors.RESET}\n")
 
 def main():
-    """Main entry point."""
+    """Main entry point — jack into the Net."""
     print_banner()
     
     # Suppress SSL warnings
@@ -491,20 +511,20 @@ def main():
     if len(sys.argv) > 1:
         website = sys.argv[1]
     else:
-        print(f"{Colors.CYAN}Enter the target website URL:{Colors.RESET}")
-        website = input(">>> ").strip()
+        print(f"{Colors.CYAN}  ⟫ Enter target node URL to breach:{Colors.RESET}")
+        website = input(f"  {Colors.YELLOW}V://{Colors.RESET} ").strip()
     
     if not website:
-        print(f"{Colors.RED}Error: No URL provided{Colors.RESET}")
+        print(f"{Colors.RED}  ☠  Error: No target specified. Disconnecting...{Colors.RESET}")
         sys.exit(1)
     
     try:
         run_quick_scan(website)
     except KeyboardInterrupt:
-        print(f"\n{Colors.YELLOW}Scan interrupted by user{Colors.RESET}")
+        print(f"\n{Colors.YELLOW}  ⚠ Connection severed by netrunner. Jacking out...{Colors.RESET}")
         sys.exit(0)
     except Exception as e:
-        print(f"{Colors.RED}Error: {e}{Colors.RESET}")
+        print(f"{Colors.RED}  ☠  SYSTEM MALFUNCTION: {e}{Colors.RESET}")
         sys.exit(1)
 
 if __name__ == "__main__":
